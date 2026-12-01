@@ -36,7 +36,8 @@ public class IntakeAndTurret {
 
         magneticSwitch = hwMap.get(DigitalChannel.class,"magnetic_switch");
         magneticSwitch.setMode(DigitalChannel.Mode.INPUT);
-        wasMagneticSwitchClosed = isMagneticSwitchClosed();
+        //wasMagneticSwitchClosed = isMagneticSwitchClosed();
+        wasMagneticSwitchClosed = false;
     }
 
     public void setIntakePower(double power) {
