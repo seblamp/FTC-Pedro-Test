@@ -42,7 +42,7 @@ public class TankDrivetrainTeleOpOpMode extends OpMode {
             }
             drivetrain.drive(forward,turn);
 
-        //Télémétrie des moteurs et de la limit switch
+        //Télémétrie des moteurs et du gyro
         telemetry.addData("Left Motor", drivetrain.leftMotorPosition());
         telemetry.addData("Right Motor", drivetrain.rightMotorPosition());
         telemetry.addData("Heading", drivetrain.driveTrainHeading(AngleUnit.DEGREES));
