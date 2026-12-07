@@ -2,18 +2,19 @@ package org.firstinspires.ftc.teamcode.ExempleProgram;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class DcMotorAndServoClass {
 
-    private DcMotor motor;
+    private DcMotorEx motor;
     private Servo servoPos;
     private CRServo servoRot;
 
     public void init(HardwareMap hwMap){
-        motor = hwMap.get(DcMotor.class,"motor");
+        motor = hwMap.get(DcMotorEx.class,"motor");
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motor.setZeroPowerBehavior((DcMotor.ZeroPowerBehavior.BRAKE));
         motor.setDirection(DcMotorSimple.Direction.FORWARD);
