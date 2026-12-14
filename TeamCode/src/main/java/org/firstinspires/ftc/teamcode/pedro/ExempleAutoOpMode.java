@@ -25,6 +25,8 @@ public class ExempleAutoOpMode extends OpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
+    ConduitePedro drive = new ConduitePedro();
+
     /*private final Pose startPose = poseFactory.of(24, 8, 90);
     private final Pose scorePose = poseFactory.of(60, 38, 90);
     // other poses...
@@ -100,5 +102,13 @@ public class ExempleAutoOpMode extends OpMode {
         follower.update();
         Scheduler.execute();
 
+    }
+
+    // in your autonomous
+
+
+    @Override
+    public void stop() {
+        drive.OpModeStorage() = follower.pose(); //saves your position in that file
     }
 }

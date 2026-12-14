@@ -20,7 +20,7 @@ public class MoteurPositions {
 
         motorPosition.setTargetPosition(position1);
 
-        motorPosition.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        motorPosition.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         motorPosition.setPower(0);
     }
 

@@ -23,6 +23,7 @@ MoteurPositions position = new MoteurPositions();
         }
         telemetry.addData("Position", position.getmotorPositionPosition());
         telemetry.addData("Target", position.targetPosition());
+        telemetry.update();
 
     }
 }
