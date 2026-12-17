@@ -25,7 +25,6 @@ public class ExempleAutoOpMode extends OpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    ConduitePedro drive = new ConduitePedro();
 
     /*private final Pose startPose = poseFactory.of(24, 8, 90);
     private final Pose scorePose = poseFactory.of(60, 38, 90);
@@ -42,12 +41,12 @@ public class ExempleAutoOpMode extends OpMode {
     private Path park(){
         return curve(scorePose, controlPose, parkPose).linear(scorePose, parkPose);
     }*/
-    private final Pose start = poseFactory.of(132.6192, 59.3108, 180);
-    private final Pose path1 = poseFactory.of(79.926, 36.5608, 180);
+    private final Pose start = poseFactory.of(133.5, 58.75, 180);
+    private final Pose path1 = poseFactory.of(79.926, 36.5608, 90);
     private final Pose path1Control1 = poseFactory.of(100.6575, 14.9538, 0);
     private final Pose point2 = poseFactory.of(78.5241, 117.0696, 90);
     private final Pose point3Start = poseFactory.of(78.5241, 117.0696, 90);
-    private final Pose point3 = poseFactory.of(133.3253, 38.4196, -90);
+    private final Pose point3 = poseFactory.of(129.9607, 36.9242, -90);
     private final Pose point3Control1 = poseFactory.of(114.4898, 113.0878, 0);
 
     public Path path1() {
@@ -68,9 +67,10 @@ public class ExempleAutoOpMode extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                waitMs(2500),
+                waitMs(1000),
                 // Add mechanism commands here.
                 follow(follower, path2()),
+                waitMs(1000),
                 follow(follower, path3())
         );
     }
@@ -101,7 +101,6 @@ public class ExempleAutoOpMode extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
-
     }
 
     // in your autonomous
@@ -109,6 +108,6 @@ public class ExempleAutoOpMode extends OpMode {
 
     @Override
     public void stop() {
-        drive.OpModeStorage() = follower.pose(); //saves your position in that file
+        OpModeStorage.autonomousEndPose = follower.pose(); //saves your position in that file
     }
 }
