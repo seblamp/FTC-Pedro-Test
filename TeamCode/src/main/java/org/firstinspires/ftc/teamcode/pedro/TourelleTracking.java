@@ -14,30 +14,38 @@ public class TourelleTracking {
     private boolean wasMagSwitchClosed;
     private boolean isTurretHome;
     private static final double ticks_per_rev = 8192.0;
-    private static final double gearRatio = 3.0;
+    private static final double gearRatio = 2.23;
     private int previousTurretTicks;
     private int encoderZero = 0;
-    private static final double kP = 0.01;
-    private static final double maxTurretPower = 0.3;
+    private static final double kP = 0.04;
+    private static final double maxTurretPower = 1.0;
     private static final double angleTolerance = 1.0;
+    private static final double angleMinTurret = -135.0;
+    private  static final double angleMaxTurret = 135.0;
 
 
     public void init(HardwareMap hwMap){
         encodeurTourelle = hwMap.get(DcMotorEx.class, "intake");
 
-        servoTourelle = hwMap.get(CRServo.class,"servo_tourelle");
-        servoTourelle.setDirection(DcMotorSimple.Direction.REVERSE);
+        servoTourelle = hwMap.get(CRServo.class,"turret");
+        servoTourelle.setDirection(DcMotorSimple.Direction.FORWARD);
         servoTourelle.setPower(0.0);
 
-        magneticSwitch =  hwMap.get(DigitalChannel.class, "magnetic_switch");
+        magneticSwitch =  hwMap.get(DigitalChannel.class, "turretSwitch");
         magneticSwitch.setMode(DigitalChannel.Mode.INPUT);
 
+        isTurretHome = false;
         wasMagSwitchClosed = isMagSwitchClosed();
         previousTurretTicks = encodeurTourelle.getCurrentPosition();
+
     }
 
     public void setTourellePower(double power) {
-       servoTourelle.setPower(power);
+        servoTourelle.setPower(power);
+    }
+
+    public double getTourellePower() {
+        return servoTourelle.getPower();
     }
 
     public boolean isMagSwitchClosed() {
@@ -58,6 +66,30 @@ public class TourelleTracking {
         wasMagSwitchClosed= magnetDetected;
         previousTurretTicks = currentTurretTicks;
     }
+    public double limitTurretRotation (double power){
+        double currentAngle = getTurretAngle();
+        if (currentAngle >= angleMaxTurret && power > 0){
+            return 0.0;
+        }
+        if (currentAngle <= angleMinTurret && power < 0){
+            return 0.0;
+        }
+        return power;
+    }
+
+    public  void goToAngle (double turretTarget){
+        if (!isTurretHomed()){
+            setTourellePower(0.0);
+            return;
+        }
+        double power = calculTurretPower(turretTarget);
+
+        power = limitTurretRotation(power);
+
+        setTourellePower(power);
+
+    }
+
     public int getTurretTicks() {
         return encodeurTourelle.getCurrentPosition() - encoderZero;
     }
