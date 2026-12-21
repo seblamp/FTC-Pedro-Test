@@ -14,7 +14,7 @@ public class TourelleTracking {
     private boolean wasMagSwitchClosed;
     private boolean isTurretHome;
     private static final double ticks_per_rev = 8192.0;
-    private static final double gearRatio = 2.23;
+    private static final double gearRatio = 2.25;
     private int previousTurretTicks;
     private int encoderZero = 0;
     private static final double kP = 0.04;
