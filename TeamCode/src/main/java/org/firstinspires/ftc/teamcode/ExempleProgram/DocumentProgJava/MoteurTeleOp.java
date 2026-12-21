@@ -1,18 +1,20 @@
 package org.firstinspires.ftc.teamcode.ExempleProgram.DocumentProgJava;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+@Disabled
 @TeleOp(name = "Pages 31-34 - Moteur", group = "Sec2")
 public class MoteurTeleOp extends OpMode {
 
     // CHOIX DU TEST : laisser UNE SEULE ligne TEST active, puis redéployer.
-    private final int TEST = 1;    // p. 33 - Joystick gauche
-    // private final int TEST = 2; // p. 33 - Gâchettes
-    // private final int TEST = 3; // p. 33 - Maintenir A
-    // private final int TEST = 4; // p. 33 - A avant, B arrière, X arrêt
+    //private final int TEST = 1;    // p. 33 - Joystick gauche
+    //private final int TEST = 2; // p. 33 - Gâchettes
+     //private final int TEST = 3; // p. 33 - Maintenir A
+    //private final int TEST = 4; // p. 33 - A avant, B arrière, X arrêt
     // private final int TEST = 5; // p. 34 - A, B, Y puissances, X arrêt
-    // private final int TEST = 6; // p. 34 - A marche/arrêt
+    private final int TEST = 6; // p. 34 - A marche/arrêt
 
     private Moteur moteur = new Moteur();
     private boolean moteurActif = false;

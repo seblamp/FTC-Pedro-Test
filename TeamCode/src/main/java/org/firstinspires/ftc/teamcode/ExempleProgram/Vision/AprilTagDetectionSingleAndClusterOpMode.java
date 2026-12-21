@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.ExempleProgram.Vision;
 
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -8,6 +9,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
+@Disabled
 @TeleOp
 public class AprilTagDetectionSingleAndClusterOpMode extends OpMode {
 

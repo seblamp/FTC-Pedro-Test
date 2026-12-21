@@ -1,19 +1,21 @@
 package org.firstinspires.ftc.teamcode.ExempleProgram.DocumentProgJava;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+@Disabled
 @Autonomous(name = "Pages 35-39 - Moteur et Tank", group = "Sec2")
 public class MoteurAuto extends LinearOpMode {
 
     // CHOIX DU TEST : laisser UNE SEULE ligne TEST active, puis redéployer.
-    private final int TEST = 1;    // p. 35 - Démarrer et arrêter
-    // private final int TEST = 2; // p. 35 - Moteur pendant 3 secondes
-    // private final int TEST = 3; // p. 36 - Séquence du mécanisme
+    //private final int TEST = 1;    // p. 35 - Démarrer et arrêter
+    //private final int TEST = 2; // p. 35 - Moteur pendant 3 secondes
+    //private final int TEST = 3; // p. 36 - Séquence du mécanisme
     // private final int TEST = 4; // p. 37-38 - Base Tank seule
-    // private final int TEST = 5; // p. 39 - Base Tank et mécanisme
-    // private final int TEST = 6; // Raccourci : tests 1, 2 et 3 en série
-    // private final int TEST = 7; // Raccourci : tests 1 à 5 en série
+    //private final int TEST = 5; // p. 39 - Base Tank et mécanisme
+    //private final int TEST = 6; // Raccourci : tests 1, 2 et 3 en série
+     private final int TEST = 7; // Raccourci : tests 1 à 5 en série
 
     private Moteur moteur = new Moteur();
     private BaseTankTest drivetrain = new BaseTankTest();

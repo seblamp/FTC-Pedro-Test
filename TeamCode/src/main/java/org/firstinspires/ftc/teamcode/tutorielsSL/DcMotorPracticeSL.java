@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.mechanismsSL.DcMotorClassSL;
 
-//@Disabled
+@Disabled
 @TeleOp
 public class DcMotorPracticeSL extends OpMode {
 
