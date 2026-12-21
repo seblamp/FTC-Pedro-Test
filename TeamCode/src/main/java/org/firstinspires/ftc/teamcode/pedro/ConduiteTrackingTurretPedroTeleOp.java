@@ -133,7 +133,7 @@ public class ConduiteTrackingTurretPedroTeleOp extends OpMode {
             telemetry.addData("Turret Target", "%.1f°", turretTarget);
             telemetry.addData("Turret Error", "%.1f°", tourelle.getTurretError(turretTarget));
         }
-        
+
         telemetry.update();
         }
     }
