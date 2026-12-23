@@ -68,7 +68,7 @@ public class ConduiteTrackingTurretPedroTeleOp extends OpMode {
             drive.resetYaw();
         }
         // Réinitialisation complète du Pinpoint
-        if (gamepad1.backWasPressed()) {
+        if (gamepad1.dpadDownWasPressed()) {
             drive.resetPinpoint();
         }
         // Mode de conduite

@@ -18,17 +18,32 @@ public class ConduitePedro {
     private double targetHeading = 0;
 
     // Heading Feedback de l'auto-tuning (fichier Constants.java)
+
+
+    // Heading Feedback de l'auto-tuning de Charlotte
     private Controller headingFeedback =
+            ConstantsCharlou.foresightConfig.headingFeedback.get();
+    private double headingLinear =
+            ConstantsCharlou.foresightConfig.headingBrakeCoefficients.get().x();
+    private double headingQuadratic =
+            ConstantsCharlou.foresightConfig.headingBrakeCoefficients.get().y();
+
+    /*private Controller headingFeedback =
             Constants.foresightConfig.headingFeedback.get();
     private double headingLinear =
             Constants.foresightConfig.headingBrakeCoefficients.get().x();
     private double headingQuadratic =
-            Constants.foresightConfig.headingBrakeCoefficients.get().y();
+            Constants.foresightConfig.headingBrakeCoefficients.get().y();*/
 
     //Initialisation
+
     public void init(HardwareMap hardwareMap){
-        follower =Constants.create(hardwareMap);
+        follower = ConstantsCharlou.create(hardwareMap);
     }
+    
+    /*public void init(HardwareMap hardwareMap){
+        follower =Constants.create(hardwareMap);
+    }*/
 
     //Décider de l'alliance
     public void allianceColor(boolean blueAlliance) {
