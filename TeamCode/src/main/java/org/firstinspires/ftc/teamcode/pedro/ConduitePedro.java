@@ -19,14 +19,20 @@ public class ConduitePedro {
 
     // Heading Feedback de l'auto-tuning (fichier Constants.java)
 
-
-    // Heading Feedback de l'auto-tuning de Charlotte
     private Controller headingFeedback =
-            ConstantsCharlou.foresightConfig.headingFeedback.get();
+            ConstantsOlivier.foresightConfig.headingFeedback.get();
     private double headingLinear =
             ConstantsCharlou.foresightConfig.headingBrakeCoefficients.get().x();
     private double headingQuadratic =
             ConstantsCharlou.foresightConfig.headingBrakeCoefficients.get().y();
+
+    // Heading Feedback de l'auto-tuning de Charlotte
+    /*private Controller headingFeedback =
+            ConstantsCharlou.foresightConfig.headingFeedback.get();
+    private double headingLinear =
+            ConstantsCharlou.foresightConfig.headingBrakeCoefficients.get().x();
+    private double headingQuadratic =
+            ConstantsCharlou.foresightConfig.headingBrakeCoefficients.get().y();*/
 
     /*private Controller headingFeedback =
             Constants.foresightConfig.headingFeedback.get();
