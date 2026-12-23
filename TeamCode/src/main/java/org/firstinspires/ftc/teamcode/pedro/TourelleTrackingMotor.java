@@ -103,17 +103,14 @@ public class TourelleTrackingMotor {
         return power;
     }
 
-    public  void goToAngle (double turretTarget){
-        if (!isTurretHomed()){
+    public void goToAngle(double turretTarget) {
+
+        if (!isTurretHomed()) {
             setTourellePower(0.0);
             return;
         }
         double power = calculTurretPower(turretTarget);
-
-        power = limitTurretRotation(power);
-
         setTourellePower(power);
-
     }
 
     public int getTurretTicks() {
@@ -129,21 +126,13 @@ public class TourelleTrackingMotor {
         return isTurretHome;
     }
 
-    public double calculTurretPower (double turretTarget){
+    public double calculTurretPower(double turretTarget) {
         double error = getTurretError(turretTarget);
 
-        if (Math.abs(error)<= angleTolerance){
+        if (Math.abs(error) <= angleTolerance) {
             return 0.0;
         }
         double power = error * kP;
-
-        if (power > maxTurretPower) {
-            power = maxTurretPower;
-        }
-
-        else if (power < -maxTurretPower) {
-            power = -maxTurretPower;
-        }
         return power;
     }
 
