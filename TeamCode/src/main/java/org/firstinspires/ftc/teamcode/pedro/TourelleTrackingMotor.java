@@ -1,11 +1,11 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 public class TourelleTrackingMotor {
 
@@ -19,10 +19,10 @@ public class TourelleTrackingMotor {
     private int previousTurretTicks;
     private int encoderZero = 0;
     private static final double kP = 0.04;                  // À calibrer
-    private static final double maxTurretPower = 1.0;
+    private static final double maxTurretPower = 0.15;
     private static final double angleTolerance = 1.0;
-    private static final double angleMinTurret = -135.0;     // À mesurer
-    private  static final double angleMaxTurret = 135.0;    // À mesurer
+    private static final double angleMinTurret = -100.0;     // À mesurer
+    private  static final double angleMaxTurret = 100.0;    // À mesurer
 
 
     public void init(HardwareMap hwMap){
@@ -30,7 +30,7 @@ public class TourelleTrackingMotor {
 
         tourelle = hwMap.get(DcMotorEx.class,"turret");         // Vérifier nom dans config
         tourelle.setDirection(DcMotorSimple.Direction.FORWARD);             // Vérifier sens avec test
-        tourelle.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);              // Àjout puisqu'on a un PID
+        tourelle.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);              // Le code à son propre contrôlleur
         tourelle.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);     // Fait du sens pour une tourelle d'être en brake
         tourelle.setPower(0.0);
 
@@ -44,6 +44,17 @@ public class TourelleTrackingMotor {
     }
 
     public void setTourellePower(double power) {
+
+        if (power > maxTurretPower) {
+            power = maxTurretPower;
+        }
+        else if (power < -maxTurretPower) {
+            power = -maxTurretPower;
+        }
+
+        if (isTurretHomed()) {
+            power = limitTurretRotation(power);
+        }
         tourelle.setPower(power);
     }
 
@@ -51,9 +62,21 @@ public class TourelleTrackingMotor {
         return tourelle.getPower();
     }
 
+    public double getTurretCurrentDraw (){
+        return tourelle.getCurrent(CurrentUnit.AMPS);
+    }
+
+    public double getTurretVelocity() {
+        double ticksPerSecond = encodeurTourelle.getVelocity();
+
+        return ticksPerSecond * 360.0 / (ticks_per_rev * gearRatio);
+    }
+
     public boolean isMagSwitchClosed() {
         return !magneticSwitch.getState();
     }
+
+
     public void updateTurretEncoder() {
 
         boolean magnetDetected = isMagSwitchClosed();
