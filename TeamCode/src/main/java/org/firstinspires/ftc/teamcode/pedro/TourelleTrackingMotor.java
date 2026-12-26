@@ -18,8 +18,8 @@ public class TourelleTrackingMotor {
     private static final double gearRatio = 80.0/28.0;           // Â vérifier
     private int previousTurretTicks;
     private int encoderZero = 0;
-    private static final double kP = 0.018;                  // À calibrer
-    private static final double maxTurretPower = 0.50;
+    private static final double kP = 0.028;                  // À calibrer
+    private static final double maxTurretPower = 0.90;
     private static final double angleTolerance = 1.0;
     private static final double angleMinTurret = -140.0;     // À mesurer
     private  static final double angleMaxTurret = 140.0;    // À mesurer

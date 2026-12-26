@@ -22,9 +22,9 @@ public class ConduitePedro {
     private Controller headingFeedback =
             ConstantsOlivier.foresightConfig.headingFeedback.get();
     private double headingLinear =
-            ConstantsCharlou.foresightConfig.headingBrakeCoefficients.get().x();
+            ConstantsOlivier.foresightConfig.headingBrakeCoefficients.get().x();
     private double headingQuadratic =
-            ConstantsCharlou.foresightConfig.headingBrakeCoefficients.get().y();
+            ConstantsOlivier.foresightConfig.headingBrakeCoefficients.get().y();
 
     // Heading Feedback de l'auto-tuning de Charlotte
     /*private Controller headingFeedback =
@@ -44,8 +44,12 @@ public class ConduitePedro {
     //Initialisation
 
     public void init(HardwareMap hardwareMap){
-        follower = ConstantsCharlou.create(hardwareMap);
+        follower = ConstantsOlivier.create(hardwareMap);
     }
+
+    /*public void init(HardwareMap hardwareMap){
+        follower = ConstantsCharlou.create(hardwareMap);
+    }*/
     
     /*public void init(HardwareMap hardwareMap){
         follower =Constants.create(hardwareMap);
