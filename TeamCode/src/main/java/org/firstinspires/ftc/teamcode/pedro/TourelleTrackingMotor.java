@@ -15,21 +15,21 @@ public class TourelleTrackingMotor {
     private boolean wasMagSwitchClosed;
     private boolean isTurretHome;
     private static final double ticks_per_rev = 8192.0;    // À vérifier
-    private static final double gearRatio = 2.25;           // Â vérifier
+    private static final double gearRatio = 80.0/28.0;           // Â vérifier
     private int previousTurretTicks;
     private int encoderZero = 0;
-    private static final double kP = 0.04;                  // À calibrer
-    private static final double maxTurretPower = 0.15;
+    private static final double kP = 0.018;                  // À calibrer
+    private static final double maxTurretPower = 0.50;
     private static final double angleTolerance = 1.0;
-    private static final double angleMinTurret = -100.0;     // À mesurer
-    private  static final double angleMaxTurret = 100.0;    // À mesurer
+    private static final double angleMinTurret = -140.0;     // À mesurer
+    private  static final double angleMaxTurret = 140.0;    // À mesurer
 
 
     public void init(HardwareMap hwMap){
-        encodeurTourelle = hwMap.get(DcMotorEx.class, "intake");  // Vérifier nom dans config
+        encodeurTourelle = hwMap.get(DcMotorEx.class, "roulette");  // Vérifier nom dans config
 
-        tourelle = hwMap.get(DcMotorEx.class,"turret");         // Vérifier nom dans config
-        tourelle.setDirection(DcMotorSimple.Direction.FORWARD);             // Vérifier sens avec test
+        tourelle = hwMap.get(DcMotorEx.class,"intakelevier");         // Vérifier nom dans config
+        tourelle.setDirection(DcMotorSimple.Direction.REVERSE);             // Vérifier sens avec test
         tourelle.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);              // Le code à son propre contrôlleur
         tourelle.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);     // Fait du sens pour une tourelle d'être en brake
         tourelle.setPower(0.0);

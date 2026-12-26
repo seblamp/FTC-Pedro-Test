@@ -1,16 +1,17 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 
-//@Disabled
+@Disabled
 @TeleOp
 public class TrackingTurretTestMotorTeleOp extends OpMode {
 
     TourelleTrackingMotor tourelle = new TourelleTrackingMotor();
     double turretPower;
-    private static final double maxPower = 0.15;
+    private static final double maxPower = 0.40;
 
     boolean automaticMode = false;
     double turretTarget = 0.0;
