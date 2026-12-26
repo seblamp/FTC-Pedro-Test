@@ -49,7 +49,7 @@ public class TrackingTurretTestMotorTeleOp extends OpMode {
 
         else {
             turretPower = -gamepad1.right_stick_x * maxPower;
-            
+
             tourelle.setTourellePower(turretPower);
         }
 
