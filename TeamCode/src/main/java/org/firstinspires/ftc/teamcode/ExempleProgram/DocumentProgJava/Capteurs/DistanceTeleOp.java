@@ -5,9 +5,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp(name = "Capteurs - Distance 64-66", group = "Sec2")
 public class DistanceTeleOp extends OpMode {
-    private final int TEST = 1;    // p. 65 - Lecture en cm et seuil de 10 cm
-    // private final int TEST = 2; // p. 66 - A maintenu et moteur
-    // private final int TEST = 3; // p. 66 - Pince, seuil de 5 cm
+    //private final int TEST = 1;    // p. 65 - Lecture en cm et seuil de 10 cm
+    //private final int TEST = 2; // p. 66 - A maintenu et moteur
+    private final int TEST = 3; // p. 66 - Pince, seuil de 5 cm
     private final boolean SERVO_REEL = false; // true avec un servo standard nommé "servo"
 
     private final CapteurDistance distance = new CapteurDistance();

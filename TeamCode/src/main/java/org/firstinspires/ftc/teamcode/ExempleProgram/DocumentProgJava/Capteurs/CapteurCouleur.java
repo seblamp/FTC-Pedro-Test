@@ -30,10 +30,23 @@ public class CapteurCouleur {
         return getBlue() > getRed() && getBlue() > getGreen();
     }
 
-    // Page 72. Remplacer les six bornes fictives par celles du banc d'essai.
+    // Page 72. Bornes provisoires du pollen, à vérifier avec le nectar et sans objet.
     public boolean isYellow() {
-        return getRed() > 170 && getRed() < 200
-            && getGreen() > 150 && getGreen() < 180
-            && getBlue() > 20 && getBlue() < 40;
+        double red = getRed();
+        double green = getGreen();
+        double blue = getBlue();
+
+        double total = red + green + blue;
+        if (total == 0) {
+            return false;
+        }
+
+        double percentRed = red * 100.0 / total;
+        double percentGreen = green * 100.0 / total;
+        double percentBlue = blue * 100.0 / total;
+
+        return percentRed > 28 && percentRed < 37
+            && percentGreen > 47 && percentGreen < 57
+            && percentBlue > 12 && percentBlue < 19;
     }
 }

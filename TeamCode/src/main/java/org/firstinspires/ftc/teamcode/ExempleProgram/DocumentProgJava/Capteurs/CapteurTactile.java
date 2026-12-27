@@ -7,7 +7,7 @@ public class CapteurTactile {
     private DigitalChannel touchSensor;
 
     public void init(HardwareMap hwMap) {
-        touchSensor = hwMap.get(DigitalChannel.class, "touchSensor");
+        touchSensor = hwMap.get(DigitalChannel.class, "touch_sensor");
         touchSensor.setMode(DigitalChannel.Mode.INPUT);
     }
 
