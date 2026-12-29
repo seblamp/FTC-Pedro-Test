@@ -5,8 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 @Autonomous(name = "Capteurs - Tactile 62-63 - Auto", group = "Sec2")
 public class TouchAuto extends LinearOpMode {
-    private final int TEST = 1;    // p. 62 - Arrêt à +0.5
-    // private final int TEST = 2; // p. 63 - Homing à -0.2
+    //private final int TEST = 1;    // p. 62 - Arrêt à +0.5
+    private final int TEST = 2; // p. 63 - Homing à -0.2
 
     private final Moteur moteur = new Moteur();
     private final CapteurTactile touch = new CapteurTactile();

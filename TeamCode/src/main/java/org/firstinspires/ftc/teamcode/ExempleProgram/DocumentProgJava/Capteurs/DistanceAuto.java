@@ -8,8 +8,8 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 @Autonomous(name = "Capteurs - Distance 67", group = "Sec2")
 public class DistanceAuto extends LinearOpMode {
-    private final int TEST = 1;    // Banc à un moteur "motor"
-    // private final int TEST = 2; // Base tank réelle "leftmotor" et "rightmotor"
+    //private final int TEST = 1;    // Banc à un moteur "motor"
+    private final int TEST = 2; // Base tank réelle "leftmotor" et "rightmotor"
 
     private final CapteurDistance distance = new CapteurDistance();
     private final Moteur moteur = new Moteur();

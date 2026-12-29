@@ -6,11 +6,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 @TeleOp(name = "Capteurs - Tactile 57-61 - TeleOp", group = "Sec2")
 public class TouchTeleOp extends OpMode {
     // Une seule ligne TEST active. Redéployer après modification.
-    private final int TEST = 1;    // p. 58 - Capteur seul
-    // private final int TEST = 2; // p. 59 - Intake
-    // private final int TEST = 3; // p. 60 - Limite basse
-    // private final int TEST = 4; // p. 60 - Zéro seul
-    // private final int TEST = 5; // p. 61 - Limite et zéro
+    //private final int TEST = 1;    // p. 58 - Capteur seul
+    //private final int TEST = 2; // p. 59 - Intake
+    //private final int TEST = 3; // p. 60 - Limite basse
+    //private final int TEST = 4; // p. 60 - Zéro seul
+    private final int TEST = 5; // p. 61 - Limite et zéro
 
     private final CapteurTactile touch = new CapteurTactile();
     private final Moteur moteur = new Moteur();

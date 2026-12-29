@@ -64,9 +64,9 @@ public class ConduiteTrackingTurretMotorPedroTeleOp extends OpMode {
             drive.allianceColor(blueAlliance);
         }
         // Reset heading à 0 degré
-        if (gamepad1.startWasPressed()) {
+        /*if (gamepad1.startWasPressed()) {
             drive.resetYaw();
-        }
+        }*/
         // Réinitialisation complète du Pinpoint
         if (gamepad1.dpadDownWasPressed()) {
             drive.resetPinpoint();
