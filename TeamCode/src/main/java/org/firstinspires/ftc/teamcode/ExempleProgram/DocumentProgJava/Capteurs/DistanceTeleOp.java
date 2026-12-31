@@ -1,8 +1,9 @@
 package org.firstinspires.ftc.teamcode.ExempleProgram.DocumentProgJava.Capteurs;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
+@Disabled
 @TeleOp(name = "Capteurs - Distance 64-66", group = "Sec2")
 public class DistanceTeleOp extends OpMode {
     //private final int TEST = 1;    // p. 65 - Lecture en cm et seuil de 10 cm

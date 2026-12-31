@@ -1,8 +1,9 @@
 package org.firstinspires.ftc.teamcode.ExempleProgram.DocumentProgJava.Capteurs;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-
+@Disabled
 @Autonomous(name = "Capteurs - Tactile 62-63 - Auto", group = "Sec2")
 public class TouchAuto extends LinearOpMode {
     //private final int TEST = 1;    // p. 62 - Arrêt à +0.5

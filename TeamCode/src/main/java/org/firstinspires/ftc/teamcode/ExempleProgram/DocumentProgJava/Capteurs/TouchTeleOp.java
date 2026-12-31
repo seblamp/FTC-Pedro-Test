@@ -1,8 +1,9 @@
 package org.firstinspires.ftc.teamcode.ExempleProgram.DocumentProgJava.Capteurs;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
+@Disabled
 @TeleOp(name = "Capteurs - Tactile 57-61 - TeleOp", group = "Sec2")
 public class TouchTeleOp extends OpMode {
     // Une seule ligne TEST active. Redéployer après modification.

@@ -1,8 +1,9 @@
 package org.firstinspires.ftc.teamcode.ExempleProgram.DocumentProgJava.Capteurs;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
+@Disabled
 @TeleOp(name = "Capteurs - Couleur 68-72", group = "Sec2")
 public class CouleurTeleOp extends OpMode {
     // private final int TEST = 1;    // p. 70 - RGB
