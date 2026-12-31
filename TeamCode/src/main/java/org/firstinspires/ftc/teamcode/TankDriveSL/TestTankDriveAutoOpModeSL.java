@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode.TankDriveSL;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-
+@Disabled
 @Autonomous
 // LinearOpMode permet de faire des manœuvres dans l'ordre
 public class TestTankDriveAutoOpModeSL extends LinearOpMode {

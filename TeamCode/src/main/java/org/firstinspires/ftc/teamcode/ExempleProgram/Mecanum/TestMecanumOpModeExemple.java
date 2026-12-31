@@ -21,8 +21,8 @@ public class TestMecanumOpModeExemple extends OpMode {
     public void loop() {
 
         //Attribution des contrôles
-        forward = -gamepad1.left_stick_y;
-        // forward = (gamepad1.right_trigger - gamepad1.left_trigger);
+        //forward = gamepad1.left_stick_y;
+        forward = (gamepad1.left_trigger - gamepad1.right_trigger);
         // enlever le commentaire et mettre devant l'autre forward pour changer les contrôles
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
@@ -58,7 +58,7 @@ public class TestMecanumOpModeExemple extends OpMode {
 
         //Si le robot roule droit, l’erreur du heading donne le rotate
         if (drive.isHoldingHeading()) {
-            rotate = -drive.headingCorrection();
+            //rotate = -drive.headingCorrection();
             //enlever le signe négatif si le robot fait le contraire de ce qu'on veut
         }
 
