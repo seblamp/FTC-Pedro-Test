@@ -46,9 +46,15 @@ public class ConduiteTrackingTurretMotorPedroTeleOp extends OpMode {
         if (gamepad1.aWasPressed()) {
             holdActivated = !holdActivated;
         }
-        // Activer / désactiver le Tracking
+        // Activer / désactiver le tracking
         if (gamepad1.xWasPressed()) {
             trackingActivated = !trackingActivated;
+
+            if (trackingActivated && tourelle.isTurretHomed()) {
+                tourelle.initializeTracking();
+            } else {
+                trackingActivated = false;
+            }
         }
         // Alterner Players Side / Audience Side
         if (gamepad1.dpadUpWasPressed()) {
@@ -104,9 +110,11 @@ public class ConduiteTrackingTurretMotorPedroTeleOp extends OpMode {
         }
 
         //Tracking de la tourelle
-        if(trackingActivated){
+        if (trackingActivated) {
+            turretTarget = tourelle.getTrackingTarget(turretTarget);
             tourelle.goToAngle(turretTarget);
-        } else {
+        }
+        else {
             double turretPower = -gamepad2.right_stick_x *0.50;
 
             tourelle.setTourellePower(turretPower);

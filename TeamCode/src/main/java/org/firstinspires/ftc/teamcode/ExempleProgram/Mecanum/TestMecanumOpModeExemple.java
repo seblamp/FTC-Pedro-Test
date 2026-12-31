@@ -1,8 +1,9 @@
 package org.firstinspires.ftc.teamcode.ExempleProgram.Mecanum;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-
+@Disabled
 @TeleOp //TeleOp, Autonomous ou Disabled
 
 public class TestMecanumOpModeExemple extends OpMode {

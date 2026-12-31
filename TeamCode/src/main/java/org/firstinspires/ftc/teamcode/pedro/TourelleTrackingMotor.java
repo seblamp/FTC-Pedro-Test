@@ -21,9 +21,14 @@ public class TourelleTrackingMotor {
     private static final double kP = 0.028;                  // À calibrer
     private static final double maxTurretPower = 0.90;
     private static final double angleTolerance = 1.0;
-    private static final double angleMinTurret = -140.0;     // À mesurer
-    private  static final double angleMaxTurret = 140.0;    // À mesurer
+    private static final double angleMinTurret = -140.0;     // À mesurer. Ce sont les limites manuelles de la tourelle
+    private  static final double angleMaxTurret = 140.0;    // À mesurer. Ce sont les limites manuelles de la tourelle
 
+    private static final double trackingMarge = 5.0;
+    private static final double trackingMin = angleMinTurret + trackingMarge;  // Réprésente limite du tracking. Conserve les valeurs de -140 et 140 comme limite manuelle pour l'utilisation de cette classe
+    private static final double trackingMax = angleMaxTurret - trackingMarge; // Représente limite du tracking Conserve les valeurs de -140 et 140 comme limite manuellepour l'utilisation de cette classe
+
+    private double lastTrackingTarget = 0.0;
 
     public void init(HardwareMap hwMap){
         encodeurTourelle = hwMap.get(DcMotorEx.class, "roulette");  // Vérifier nom dans config
@@ -101,6 +106,25 @@ public class TourelleTrackingMotor {
             return 0.0;
         }
         return power;
+    }
+
+    public void initializeTracking() {
+        lastTrackingTarget = getTurretAngle();
+
+        if (lastTrackingTarget > trackingMax) {
+            lastTrackingTarget = trackingMax;
+        }
+        else if (lastTrackingTarget < trackingMin) {
+            lastTrackingTarget = trackingMin;
+        }
+    }
+
+    public double getTrackingTarget(double turretTarget) {   //Méthode qui gêre le flip de la tourelle
+
+        if (turretTarget >= trackingMin && turretTarget <= trackingMax) {
+            lastTrackingTarget = turretTarget;
+        }
+        return lastTrackingTarget;
     }
 
     public void goToAngle(double turretTarget) {
